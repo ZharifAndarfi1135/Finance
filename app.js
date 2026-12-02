@@ -219,17 +219,17 @@ const viewData = () => `<section class="card"><h2>Penyimpanan data</h2>
   <section class="card"><h2>Hapus semua data</h2><p>Tindakan ini menghapus seluruh catatan dan tidak dapat dibatalkan.</p><div class="row start"><button class="danger" data-act="reset">Hapus semua data</button></div></section>`;
 
 const VIEWS = {
-  ringkasan: ['Ringkasan', viewSummary],
-  transaksi: ['Transaksi', viewTx],
-  anggaran: ['Anggaran', viewBudget],
-  target: ['Target', () => viewItems(['target'])],
-  utang: ['Utang & Piutang', () => viewItems(['utang', 'piutang'])],
-  dompet: ['Dompet', viewWallets],
-  data: ['Data', viewData],
+  ringkasan: ['Ringkasan', viewSummary, '📊'],
+  transaksi: ['Transaksi', viewTx, '🧾'],
+  anggaran: ['Anggaran', viewBudget, '🎯'],
+  target: ['Target', () => viewItems(['target']), '🐷'],
+  utang: ['Utang', () => viewItems(['utang', 'piutang']), '🤝'],
+  dompet: ['Dompet', viewWallets, '👛'],
+  data: ['Data', viewData, '💾'],
 };
 function render() {
   document.documentElement.dataset.theme = db.theme;
-  $('#nav').innerHTML = Object.entries(VIEWS).map(([k, [label]]) => `<button data-act="nav" data-v="${k}" class="${k === ui.view ? 'on' : ''}">${label}</button>`).join('');
+  $('#nav').innerHTML = Object.entries(VIEWS).map(([k, [label, , icon]]) => `<button data-act="nav" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span aria-hidden="true">${icon}</span> ${label}</button>`).join('');
   $('#view').innerHTML = VIEWS[ui.view][1]();
 }
 
@@ -288,7 +288,7 @@ const restore = (file) => file.text().then((txt) => {
 }).catch(() => toast('Berkas cadangan tidak valid.'));
 
 const actions = {
-  nav: ({ v }) => { ui.view = v; render(); },
+  nav: ({ v }) => { ui.view = v; render(); scrollTo(0, 0); },
   close: () => dlg.close(),
   'toggle-theme': () => { db.theme = db.theme === 'dark' ? 'light' : 'dark'; save(); render(); },
   'all-time': () => { ui.month = ''; render(); },
